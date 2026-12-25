@@ -74,7 +74,7 @@ img {
 
 /* ===========================
    Smooth Blue Liquid Loading Screen
-   (Top → Bottom settling, large logo)
+   (Drains top → bottom and settles into bottom waves)
    =========================== */
 .liquid-loader {
   position: fixed;
@@ -82,31 +82,20 @@ img {
   z-index: 999;
   pointer-events: none;
   overflow: hidden;
-  background: #ffffff;
-  animation: loaderFadeOut 0.85s var(--ease) 1.55s forwards;
+  background: transparent;
+  animation: loaderFadeOut 0.65s var(--ease) 1.55s forwards;
 }
 
 .liquid-drop {
   position: absolute;
-  left: -15%;
-  width: 130%;
-  height: 120%;
-  top: -120%;
-  background: linear-gradient(180deg, #0b6fd6 0%, #1890ff 60%, #4daeff 100%);
-  border-radius: 0 0 48% 44%;
-  animation: liquidSweep 1.75s var(--ease) forwards;
-}
-
-.liquid-drop::after {
-  content: "";
-  position: absolute;
-  bottom: -26px;
-  left: -4%;
-  width: 108%;
-  height: 68px;
-  background: rgba(24, 144, 255, 0.35);
-  border-radius: 44% 56% 42% 58%;
-  filter: blur(10px);
+  left: -12%;
+  width: 124%;
+  height: 112%;
+  bottom: 0;
+  background: linear-gradient(180deg, #0b6fd6 0%, #1890ff 65%, #38bdf8 100%);
+  border-radius: 44% 48% 0 0 / 7% 9% 0 0;
+  transform-origin: bottom center;
+  animation: liquidSettle 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .loader-brand {
@@ -116,35 +105,38 @@ img {
   align-items: center;
   justify-content: center;
   z-index: 2;
-  animation: loaderMarkFade 0.85s var(--ease) 1.0s forwards;
+  animation: loaderMarkFade 0.65s var(--ease) 0.9s forwards;
 }
 
 .loader-brand img {
   width: 172px;
   height: 172px;
   border-radius: 36px;
-  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
 }
 
-@keyframes liquidSweep {
+@keyframes liquidSettle {
   0% {
     transform: translateY(0%);
+    border-radius: 0 0 0 0;
   }
-  52% {
-    transform: translateY(95%);
-    border-radius: 0 0 50% 46%;
+  28% {
+    border-radius: 46% 52% 0 0 / 8% 11% 0 0;
+  }
+  65% {
+    transform: translateY(74%);
+    border-radius: 50% 44% 0 0 / 12% 10% 0 0;
   }
   100% {
-    transform: translateY(205%);
-    border-radius: 0 0 42% 46%;
-    opacity: 0.9;
+    transform: translateY(87%);
+    border-radius: 48% 52% 0 0 / 10% 10% 0 0;
   }
 }
 
 @keyframes loaderMarkFade {
   to {
     opacity: 0;
-    transform: scale(0.95);
+    transform: translateY(16px) scale(0.92);
   }
 }
 
@@ -483,52 +475,116 @@ img {
 }
 
 /* ===========================
-   Section 2 (Clean White Cards)
+   Section 2: Seamless Blue Liquid Editorial Showcase (Zero Boring Boxes)
    =========================== */
-.page-wrap {
-  max-width: 1120px;
+.showcase-band {
+  width: 100%;
+  background: linear-gradient(180deg, #1890ff 0%, #0d6fd1 42%, #0a2540 100%);
+  color: #ffffff;
+  padding: 56px 32px 84px;
+}
+
+.showcase-inner {
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 56px 24px 72px;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
 }
 
-.info-section {
+.showcase-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.showcase-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: 110px minmax(220px, 320px) 1fr;
+  align-items: center;
+  gap: 28px;
+  padding: 34px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  transition: padding-left 0.25s var(--ease), background 0.25s var(--ease);
 }
 
-.card {
-  border-radius: 22px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  padding: 32px;
-  min-width: 0;
+.showcase-row:first-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.card h2 {
-  margin: 0 0 12px;
-  font-size: 1.25rem;
+.showcase-row:hover {
+  padding-left: 24px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.row-num {
+  font-size: 3rem;
   font-weight: 700;
-  color: var(--text);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.28);
+  font-variant-numeric: tabular-nums;
 }
 
-.card p {
-  margin: 0 0 18px;
-  color: var(--text-muted);
-  font-size: 0.96rem;
-}
-
-.feature-list {
+.row-title {
   margin: 0;
-  padding-left: 18px;
-  color: var(--text-muted);
-  font-size: 0.96rem;
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.row-desc {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.portable-strip {
+  margin-top: 48px;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 28px 0 0;
+}
+
+.portable-strip h2 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.portable-strip p {
+  margin: 0;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.btn-glass {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+}
+
+.btn-glass:hover {
+  background: #ffffff;
+  color: #0a2540;
+  border-color: #ffffff;
+}
+
+@media (max-width: 820px) {
+  .showcase-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 26px 8px;
+  }
+  .showcase-row:hover {
+    padding-left: 12px;
+  }
+  .row-num {
+    font-size: 2rem;
+  }
 }
 
 .release-card {
