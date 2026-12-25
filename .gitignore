@@ -1,0 +1,30 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/
+
+# Portable / Release outputs
+release/
+*.zip
+*.exe
+*.msi
+*.nsis
+
+# Logs & OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Secrets & local config
+.env*
+!.env.example
+*.pem
+*.key
+*.pfx
+data/
