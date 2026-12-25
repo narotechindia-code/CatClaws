@@ -83,19 +83,21 @@ img {
   pointer-events: none;
   overflow: hidden;
   background: #ffffff;
-  animation: loaderFadeOut 0.4s var(--ease) 0.95s forwards;
+  will-change: opacity;
+  animation: loaderFadeOut 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
 }
 
 .liquid-drop {
   position: absolute;
-  left: -12%;
-  width: 124%;
-  height: 112%;
+  left: -15%;
+  width: 130%;
+  height: 118%;
   bottom: 0;
-  background: linear-gradient(180deg, #0b6fd6 0%, #1890ff 65%, #38bdf8 100%);
-  border-radius: 44% 48% 0 0 / 7% 9% 0 0;
-  transform-origin: bottom center;
-  animation: liquidSettle 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  background: linear-gradient(180deg, #0d7be5 0%, #1890ff 55%, #38bdf8 100%);
+  border-radius: 50% 50% 0 0 / 90px 90px 0 0;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  animation: liquidSettle 1.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 
 .loader-brand {
@@ -105,7 +107,8 @@ img {
   align-items: center;
   justify-content: center;
   z-index: 2;
-  animation: loaderMarkFade 0.38s var(--ease) 0.3s forwards;
+  will-change: transform, opacity;
+  animation: loaderMarkFade 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
 }
 
 .loader-brand img {
@@ -115,28 +118,20 @@ img {
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
 }
 
+/* Composite-only GPU animation: zero border-radius repainting */
 @keyframes liquidSettle {
   0% {
-    transform: translateY(0%);
-    border-radius: 0 0 0 0;
-  }
-  28% {
-    border-radius: 46% 52% 0 0 / 8% 11% 0 0;
-  }
-  65% {
-    transform: translateY(74%);
-    border-radius: 50% 44% 0 0 / 12% 10% 0 0;
+    transform: translate3d(0, -10%, 0);
   }
   100% {
-    transform: translateY(87%);
-    border-radius: 48% 52% 0 0 / 10% 10% 0 0;
+    transform: translate3d(0, 88%, 0);
   }
 }
 
 @keyframes loaderMarkFade {
   to {
     opacity: 0;
-    transform: translateY(16px) scale(0.92);
+    transform: translate3d(0, 12px, 0) scale(0.94);
   }
 }
 
